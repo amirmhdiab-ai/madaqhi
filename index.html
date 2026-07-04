@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>مداحی‌نواز | کتابخانه از گیت‌هاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(145deg, #0b0a0a 0%, #1a1515 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .app-container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(30, 25, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 30px 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 215, 0, 0.1);
+            border: 1px solid #3e2e1e;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #b8860b;
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to left, #f9d976, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(184, 134, 11, 0.3);
+            letter-spacing: 2px;
+        }
+        .header h1 i { margin-left: 12px; -webkit-text-fill-color: initial; color: #b8860b; }
+        .header .sub {
+            color: #b0a090;
+            font-size: 0.9rem;
+            background: #2a2018;
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #5a4a3a;
+        }
+        .row { display: flex; flex-wrap: wrap; gap: 25px; }
+        .col-library { flex: 2; min-width: 300px; }
+        .col-playlist { flex: 3; min-width: 350px; }
+        .card {
+            background: #1f1815;
+            border-radius: 28px;
+            padding: 20px 18px;
+            border: 1px solid #3d2e22;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+            margin-bottom: 25px;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f0d5a0;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px dashed #4a3828;
+            padding-bottom: 10px;
+        }
+        .card-title i { color: #b8860b; font-size: 1.4rem; }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: none;
+            background: #2d221c;
+            color: #eee;
+            font-size: 0.95rem;
+            border: 1px solid #4d3a2a;
+            outline: none;
+            transition: 0.3s;
+        }
+        .search-box input:focus {
+            border-color: #b8860b;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+        }
+        .search-box button {
+            background: #b8860b;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 60px;
+            color: #1a1410;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .search-box button:hover { background: #d4a017; transform: scale(0.97); }
+        .track-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+        .track-list::-webkit-scrollbar { width: 6px; }
+        .track-list::-webkit-scrollbar-track { background: #1f1815; border-radius: 10px; }
+        .track-list::-webkit-scrollbar-thumb { background: #b8860b; border-radius: 10px; }
+
+        .track-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            background: #2a201a;
+            margin-bottom: 8px;
+            border-radius: 16px;
+            border-right: 4px solid #5a4030;
+            transition: 0.2s;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .track-item:hover { background: #352a22; border-right-color: #b8860b; transform: translateX(-4px); }
+        .track-item .info { display: flex; flex-direction: column; }
+        .track-item .info .name { font-weight: 500; font-size: 1rem; }
+        .track-item .info .artist { font-size: 0.8rem; color: #a09080; }
+        .track-item .actions { display: flex; gap: 8px; }
+        .track-item .actions button {
+            background: transparent;
+            border: none;
+            color: #b0a090;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .track-item .actions button:hover { background: #3d2e22; color: #f0d5a0; }
+        .track-item .actions .add-btn { color: #b8860b; }
+        .track-item .actions .add-btn:hover { background: #3d2e22; color: #f0c040; }
+
+        .create-playlist {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .create-playlist input {
+            flex: 2;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: none;
+            background: #2d221c;
+            color: #eee;
+            border: 1px solid #4d3a2a;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .create-playlist input:focus { border-color: #b8860b; }
+        .create-playlist button {
+            background: #2a4a3a;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #eee;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            border: 1px solid #3a6a50;
+        }
+        .create-playlist button:hover { background: #3a5a4a; transform: scale(0.97); }
+
+        .playlist-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .playlist-tabs .tab {
+            background: #2d221c;
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #4d3a2a;
+            color: #b0a090;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .playlist-tabs .tab.active {
+            background: #b8860b;
+            color: #1a1410;
+            border-color: #b8860b;
+            font-weight: 600;
+        }
+        .playlist-tabs .tab .del-tab {
+            color: #a05040;
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+        .playlist-tabs .tab .del-tab:hover { color: #e06040; }
+
+        .playlist-tracks {
+            min-height: 120px;
+            max-height: 340px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+        .playlist-tracks::-webkit-scrollbar { width: 6px; }
+        .playlist-tracks::-webkit-scrollbar-track { background: #1f1815; border-radius: 10px; }
+        .playlist-tracks::-webkit-scrollbar-thumb { background: #b8860b; border-radius: 10px; }
+
+        .pl-track {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: #1f1815;
+            margin-bottom: 6px;
+            border-radius: 14px;
+            border-right: 4px solid #3a6a50;
+            transition: 0.2s;
+        }
+        .pl-track:hover { background: #2a201a; }
+        .pl-track .info { display: flex; flex-direction: column; }
+        .pl-track .info .name { font-size: 0.95rem; }
+        .pl-track .info .artist { font-size: 0.75rem; color: #908070; }
+        .pl-track .pl-actions button {
+            background: transparent;
+            border: none;
+            color: #a08070;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 0 6px;
+            transition: 0.2s;
+        }
+        .pl-track .pl-actions button:hover { color: #d06040; }
+        .pl-track .pl-actions .play-btn { color: #b8860b; }
+        .pl-track .pl-actions .play-btn:hover { color: #f0c040; }
+
+        .empty-msg { color: #706050; text-align: center; padding: 30px 0; font-style: italic; }
+        .loading-msg { color: #b0a090; text-align: center; padding: 20px 0; }
+
+        .player-bar {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: #0f0c0a;
+            border-radius: 60px;
+            border: 1px solid #3d2e22;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .player-bar .now-playing {
+            flex: 2;
+            min-width: 120px;
+            font-size: 0.9rem;
+            color: #d0c0b0;
+        }
+        .player-bar .now-playing strong { color: #f0d5a0; }
+        .player-bar .controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .player-bar .controls button {
+            background: transparent;
+            border: none;
+            color: #b0a090;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 8px;
+        }
+        .player-bar .controls button:hover { color: #f0d5a0; transform: scale(1.1); }
+        .player-bar .controls .play-pause {
+            background: #b8860b;
+            color: #1a1410;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .player-bar .controls .play-pause:hover { background: #d4a017; transform: scale(1.05); }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 18px 12px; }
+            .header h1 { font-size: 1.6rem; }
+            .col-library, .col-playlist { min-width: 100%; }
+            .player-bar { flex-direction: column; align-items: stretch; text-align: center; }
+            .player-bar .controls { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <header class="header">
+        <h1><i class="fas fa-mosque"></i> مداحی‌نواز</h1>
+        <span class="sub"><i class="fas fa-github"></i> کتابخانه از مخزن گیت‌هاب</span>
+    </header>
+    <div class="row">
+        <div class="col-library">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-database"></i> کتابخانه مداحی</div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="جستجو در مداحی‌ها..." @input="filterTracks">
+                    <button @click="resetSearch"><i class="fas fa-times"></i> پاک</button>
+                </div>
+                <div class="track-list" id="trackList">
+                    <div v-if="loading" class="loading-msg"><i class="fas fa-spinner fa-spin"></i> در حال بارگذاری مداحی‌ها...</div>
+                    <div v-else-if="library.length === 0" class="empty-msg">
+                        <i class="fas fa-music" style="color:#b8860b;"></i> هیچ مداحی‌ای در پوشه audio یافت نشد.
+                    </div>
+                    <div v-for="(track, idx) in filteredTracks" :key="idx" class="track-item">
+                        <div class="info">
+                            <span class="name">{{ track.title }}</span>
+                            <span class="artist">{{ track.artist || 'مداح' }}</span>
+                        </div>
+                        <div class="actions">
+                            <button class="add-btn" @click="addToCurrentPlaylist(track)" title="افزودن به پلی‌لیست فعلی">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
+                            <button @click="playTrack(track)" title="پخش">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-playlist">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-list-ul"></i> پلی‌لیست‌ها</div>
+                <div class="create-playlist">
+                    <input type="text" v-model="newPlaylistName" placeholder="نام پلی‌لیست جدید..." @keyup.enter="createPlaylist">
+                    <button @click="createPlaylist"><i class="fas fa-folder-plus"></i> ساختن</button>
+                </div>
+                <div class="playlist-tabs">
+                    <div v-for="(pl, index) in playlists" :key="index"
+                         class="tab" :class="{ active: currentPlaylistIndex === index }"
+                         @click="switchPlaylist(index)">
+                        <i class="fas fa-music"></i> {{ pl.name }}
+                        <span class="del-tab" @click.stop="deletePlaylist(index)"><i class="fas fa-trash-alt"></i></span>
+                    </div>
+                    <div v-if="playlists.length === 0" style="color:#706050; font-size:0.9rem;">هیچ پلی‌لیستی ساخته نشده</div>
+                </div>
+                <div class="playlist-tracks" id="playlistTracks">
+                    <div v-for="(track, idx) in currentPlaylistTracks" :key="idx" class="pl-track">
+                        <div class="info">
+                            <span class="name">{{ track.title }}</span>
+                            <span class="artist">{{ track.artist || 'مداح' }}</span>
+                        </div>
+                        <div class="pl-actions">
+                            <button class="play-btn" @click="playTrack(track)" title="پخش"><i class="fas fa-play"></i></button>
+                            <button @click="removeFromPlaylist(idx)" title="حذف از پلی‌لیست"><i class="fas fa-times"></i></button>
+                            <button @click="moveTrack(idx, -1)" title="بالا بردن"><i class="fas fa-arrow-up"></i></button>
+                            <button @click="moveTrack(idx, 1)" title="پایین بردن"><i class="fas fa-arrow-down"></i></button>
+                        </div>
+                    </div>
+                    <div v-if="currentPlaylistTracks.length === 0" class="empty-msg">
+                        <i class="fas fa-plus-circle" style="color:#b8860b;"></i> مداحی‌ها را از کتابخانه به اینجا اضافه کنید.
+                    </div>
+                </div>
+            </div>
+            <div class="player-bar">
+                <div class="now-playing">
+                    <i class="fas fa-play-circle" style="color:#b8860b;"></i>
+                    <span v-if="currentTrack"><strong>{{ currentTrack.title }}</strong> — {{ currentTrack.artist || 'مداح' }}</span>
+                    <span v-else style="color:#706050;">هیچ مداحی در حال پخش نیست</span>
+                </div>
+                <div class="controls">
+                    <button @click="prevTrack" title="قبلی"><i class="fas fa-step-backward"></i></button>
+                    <button class="play-pause" @click="togglePlay">
+                        <i :class="isPlaying ? 'fas fa-pause' : 'fas fa-play'"></i>
+                    </button>
+                    <button @click="nextTrack" title="بعدی"><i class="fas fa-step-forward"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: {
+            library: [],
+            searchQuery: '',
+            playlists: [
+                { name: 'مورد علاقه', tracks: [] }
+            ],
+            currentPlaylistIndex: 0,
+            newPlaylistName: '',
+            currentTrack: null,
+            isPlaying: false,
+            audio: new Audio(),
+            currentTrackIndex: -1,
+            loading: true,
+            // آدرس مخزن خود را اینجا قرار دهید
+            repoOwner: 'amirmhdiab-ai',
+            repoName: 'madaghi',
+            audioFolder: 'audio'
+        },
+
+        computed: {
+            filteredTracks() {
+                if (!this.searchQuery.trim()) return this.library;
+                const q = this.searchQuery.trim().toLowerCase();
+                return this.library.filter(t =>
+                    t.title.toLowerCase().includes(q) ||
+                    (t.artist && t.artist.toLowerCase().includes(q))
+                );
+            },
+            currentPlaylistTracks() {
+                if (this.playlists.length === 0) return [];
+                return this.playlists[this.currentPlaylistIndex]?.tracks || [];
+            }
+        },
+
+        methods: {
+            // ===== بارگذاری از گیت‌هاب =====
+            async loadFromGitHub() {
+                this.loading = true;
+                try {
+                    const url = `https://api.github.com/repos/${this.repoOwner}/${this.repoName}/contents/${this.audioFolder}`;
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error('پوشه audio در مخزن یافت نشد یا مخزن عمومی نیست.');
+                    }
+                    const files = await response.json();
+                    const audioExtensions = ['mp3', 'wav', 'ogg', 'm4a', 'flac', 'aac'];
+                    const tracks = [];
+                    for (const file of files) {
+                        if (file.type === 'file') {
+                            const ext = file.name.split('.').pop().toLowerCase();
+                            if (audioExtensions.includes(ext)) {
+                                const title = file.name.replace(/\.[^/.]+$/, '');
+                                const src = file.download_url;
+                                tracks.push({
+                                    title: title,
+                                    artist: 'مداح', // می‌توانید از نام فولدر یا چیز دیگر استفاده کنید
+                                    src: src,
+                                    download_url: src
+                                });
+                            }
+                        }
+                    }
+                    this.library = tracks;
+                } catch (error) {
+                    console.error('خطا در بارگذاری:', error);
+                    alert('خطا در بارگذاری مداحی‌ها: ' + error.message);
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            // ===== جستجو =====
+            filterTracks(e) {
+                this.searchQuery = e.target.value;
+            },
+            resetSearch() {
+                this.searchQuery = '';
+                document.getElementById('searchInput').value = '';
+            },
+
+            // ===== مدیریت پلی‌لیست =====
+            createPlaylist() {
+                const name = this.newPlaylistName.trim();
+                if (!name) { alert('لطفاً نامی برای پلی‌لیست وارد کنید.'); return; }
+                if (this.playlists.some(p => p.name === name)) { alert('پلی‌لیستی با این نام وجود دارد.'); return; }
+                this.playlists.push({ name, tracks: [] });
+                this.newPlaylistName = '';
+                this.currentPlaylistIndex = this.playlists.length - 1;
+                this.saveToLocal();
+            },
+
+            switchPlaylist(index) {
+                this.currentPlaylistIndex = index;
+                this.stopAudio();
+                this.currentTrack = null;
+                this.isPlaying = false;
+                this.currentTrackIndex = -1;
+            },
+
+            deletePlaylist(index) {
+                if (this.playlists.length === 1) { alert('حداقل یک پلی‌لیست باید وجود داشته باشد.'); return; }
+                if (!confirm('آیا از حذف پلی‌لیست «' + this.playlists[index].name + '» مطمئن هستید؟')) return;
+                this.playlists.splice(index, 1);
+                if (this.currentPlaylistIndex >= this.playlists.length) {
+                    this.currentPlaylistIndex = this.playlists.length - 1;
+                }
+                this.stopAudio();
+                this.currentTrack = null;
+                this.isPlaying = false;
+                this.saveToLocal();
+            },
+
+            addToCurrentPlaylist(track) {
+                const pl = this.playlists[this.currentPlaylistIndex];
+                if (!pl) return;
+                if (pl.tracks.some(t => t.src === track.src)) {
+                    alert('این مداحی قبلاً در پلی‌لیست وجود دارد.');
+                    return;
+                }
+                pl.tracks.push({ ...track });
+                this.saveToLocal();
+            },
+
+            removeFromPlaylist(index) {
+                this.playlists[this.currentPlaylistIndex].tracks.splice(index, 1);
+                if (this.currentTrackIndex === index) {
+                    this.stopAudio();
+                    this.currentTrack = null;
+                    this.isPlaying = false;
+                    this.currentTrackIndex = -1;
+                } else if (this.currentTrackIndex > index) {
+                    this.currentTrackIndex--;
+                }
+                this.saveToLocal();
+            },
+
+            moveTrack(index, direction) {
+                const tracks = this.playlists[this.currentPlaylistIndex].tracks;
+                const newIndex = index + direction;
+                if (newIndex < 0 || newIndex >= tracks.length) return;
+                [tracks[index], tracks[newIndex]] = [tracks[newIndex], tracks[index]];
+                if (this.currentTrackIndex === index) this.currentTrackIndex = newIndex;
+                else if (this.currentTrackIndex === newIndex) this.currentTrackIndex = index;
+                this.saveToLocal();
+            },
+
+            // ===== پخش =====
+            playTrack(track) {
+                let tracks = this.currentPlaylistTracks;
+                let idx = tracks.findIndex(t => t.src === track.src);
+                if (idx === -1) {
+                    this.addToCurrentPlaylist(track);
+                    tracks = this.currentPlaylistTracks;
+                    idx = tracks.findIndex(t => t.src === track.src);
+                }
+                if (idx === -1) return;
+                this.currentTrackIndex = idx;
+                this.currentTrack = tracks[idx];
+                this.audio.src = this.currentTrack.src;
+                this.audio.play().catch(() => {});
+                this.isPlaying = true;
+            },
+
+            togglePlay() {
+                if (!this.currentTrack) {
+                    const tracks = this.currentPlaylistTracks;
+                    if (tracks.length === 0) {
+                        alert('پلی‌لیست خالی است. ابتدا مداحی اضافه کنید.');
+                        return;
+                    }
+                    this.currentTrackIndex = 0;
+                    this.currentTrack = tracks[0];
+                    this.audio.src = this.currentTrack.src;
+                    this.audio.play().catch(() => {});
+                    this.isPlaying = true;
+                    return;
+                }
+                if (this.isPlaying) {
+                    this.audio.pause();
+                    this.isPlaying = false;
+                } else {
+                    this.audio.play().catch(() => {});
+                    this.isPlaying = true;
+                }
+            },
+
+            nextTrack() {
+                const tracks = this.currentPlaylistTracks;
+                if (tracks.length === 0) return;
+                let idx = (this.currentTrackIndex + 1) % tracks.length;
+                this.currentTrackIndex = idx;
+                this.currentTrack = tracks[idx];
+                this.audio.src = this.currentTrack.src;
+                this.audio.play().catch(() => {});
+                this.isPlaying = true;
+            },
+
+            prevTrack() {
+                const tracks = this.currentPlaylistTracks;
+                if (tracks.length === 0) return;
+                let idx = (this.currentTrackIndex - 1 + tracks.length) % tracks.length;
+                this.currentTrackIndex = idx;
+                this.currentTrack = tracks[idx];
+                this.audio.src = this.currentTrack.src;
+                this.audio.play().catch(() => {});
+                this.isPlaying = true;
+            },
+
+            stopAudio() {
+                this.audio.pause();
+                this.audio.currentTime = 0;
+                this.isPlaying = false;
+            },
+
+            // ===== ذخیره‌سازی پلی‌لیست‌ها =====
+            saveToLocal() {
+                try {
+                    const data = {
+                        playlists: this.playlists,
+                        currentPlaylistIndex: this.currentPlaylistIndex
+                    };
+                    localStorage.setItem('madahi_playlists', JSON.stringify(data));
+                } catch (e) {}
+            },
+
+            loadFromLocal() {
+                try {
+                    const raw = localStorage.getItem('madahi_playlists');
+                    if (!raw) return;
+                    const data = JSON.parse(raw);
+                    if (data.playlists && data.playlists.length > 0) {
+                        this.playlists = data.playlists;
+                        this.currentPlaylistIndex = data.currentPlaylistIndex || 0;
+                        if (this.currentPlaylistIndex >= this.playlists.length) {
+                            this.currentPlaylistIndex = 0;
+                        }
+                    }
+                } catch (e) {}
+            }
+        },
+
+        mounted() {
+            this.loadFromLocal();
+            this.loadFromGitHub();
+
+            this.audio.addEventListener('ended', () => {
+                this.nextTrack();
+            });
+
+            this.audio.addEventListener('play', () => { this.isPlaying = true; });
+            this.audio.addEventListener('pause', () => { this.isPlaying = false; });
+        },
+
+        beforeDestroy() {
+            this.audio.pause();
+            this.audio.src = '';
+        }
+    });
+</script>
+</body>
+</html>
